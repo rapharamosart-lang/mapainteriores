@@ -30,8 +30,9 @@ cada pessoa, com **Auto Confirm User** marcado. Nunca mande senhas pelo chat.
 ## 4. Autorizar o endereço do site
 
 **Authentication → URL Configuration → Site URL**: coloque o endereço final do
-site (por enquanto `https://rapharamosart-lang.github.io/mapainteriores/studio/`;
-troque quando o domínio próprio estiver no ar).
+site, `https://interioresbartz.com.br/studio/`. Em **Redirect URLs**, adicione
+`https://interioresbartz.com.br/**` e `https://www.interioresbartz.com.br/**`
+(enquanto o domínio não estiver no ar, use o endereço do github.io).
 
 ## 5. Testar
 

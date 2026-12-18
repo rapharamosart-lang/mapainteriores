@@ -12,8 +12,12 @@ As duas abrem com os pinos pipocando pela cidade e o contador subindo até o tot
 
 ## Site
 
-https://rapharamosart-lang.github.io/mapainteriores/ (site institucional) ·
-https://rapharamosart-lang.github.io/mapainteriores/maquete.html (maquete)
+https://interioresbartz.com.br (site institucional) ·
+https://interioresbartz.com.br/studio/ (Studio) ·
+https://interioresbartz.com.br/maquete.html (maquete)
+
+Endereço antigo: https://rapharamosart-lang.github.io/mapainteriores/ (redireciona para o domínio após a configuração).
+Como ligar o domínio: `DOMINIO.md`.
 
 Para ativar: **Settings → Pages → Deploy from a branch → `main` / (root)**.
 
