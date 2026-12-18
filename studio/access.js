@@ -15,7 +15,9 @@
     if (BartzCloud.role !== 'manager') { status('Apenas o gerente pode criar e remover acessos. Peça ao gerente da loja.'); return; }
     status('Carregando acessos…');
     try {
-      const {users} = await BartzCloud.team('list');
+      const reply = await BartzCloud.team('list');
+      if (!Array.isArray(reply?.users)) throw new Error('A função “team-users” do Supabase respondeu sem a lista de acessos. Confira se o código publicado nela é o do Studio (supabase/functions/team-users/index.ts).');
+      const {users} = reply;
       el('access-new').hidden = false;
       status(users.length + (users.length === 1 ? ' acesso' : ' acessos'));
       for (const u of users) {
