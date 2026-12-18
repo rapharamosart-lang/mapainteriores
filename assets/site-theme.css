@@ -24,15 +24,15 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 /* ---------- Cabeçalho ------------------------------------------------------ */
 .header {
   height: var(--header-h);
-  background: rgba(45, 45, 46, .88);
-  -webkit-backdrop-filter: saturate(1.4) blur(14px);
-  backdrop-filter: saturate(1.4) blur(14px);
+  background: #2D2D2E;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   border-bottom: 1px solid rgba(255, 255, 255, .08);
   transition: height .3s var(--ease), background .3s var(--ease), box-shadow .3s var(--ease);
 }
 .header.is-scrolled {
   --header-h: 70px;
-  background: rgba(37, 37, 38, .94);
+  background: #2D2D2E;
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, .6);
 }
 .header .brand, .header .brand img { width: 190px; transition: width .3s var(--ease); }
@@ -102,7 +102,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .map-opening-bottom a {
   border-radius: 999px;
   padding: 12px 20px;
-  background: rgba(45, 45, 46, .85);
+  background: #2D2D2E;
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, .12);
@@ -262,7 +262,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .site-footer {
   display: block;
   padding: 72px 7% 28px;
-  background: #252526;
+  background: #2D2D2E;
 }
 .site-footer small:before { display: none; }
 .footer-top {
@@ -329,7 +329,7 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
   .header .brand, .header .brand img { width: 160px; }
   .header.is-scrolled .brand, .header.is-scrolled .brand img { width: 140px; }
   .header-brands .companion-logo { width: 54px; }
-  .header nav { top: var(--header-h); background: rgba(37, 37, 38, .98); padding-bottom: 24px; }
+  .header nav { top: var(--header-h); background: #2D2D2E; padding-bottom: 24px; }
   .header nav a:not(.nav-cta)::after { display: none; }
   .header nav .nav-cta { justify-content: center; margin-top: 16px; }
   .menu-toggle {
