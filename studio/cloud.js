@@ -14,7 +14,7 @@ window.BartzCloud = (() => {
       let detail={};try{detail=await response.json();}catch{}
       const code=detail.code||detail.error_code||'';
       const message=String(detail.message||detail.error||'');
-      if(path.startsWith('/auth/'))throw new Error(code==='email_not_confirmed'?'Confirme o e-mail do usuário no Supabase.':'Não foi possível entrar. Confira e-mail, senha e confirmação do usuário no Supabase.');
+      if(path.startsWith('/auth/'))throw new Error(code==='email_not_confirmed'?'Confirme o e-mail do usuário no Supabase.':'Não foi possível entrar. Confira o usuário e a senha.');
       if (response.status === 401) throw new Error('Sua sessão expirou. Saia e entre novamente.');
       if(code==='PGRST204'||code==='42703')throw new Error('Faltam colunas do Studio no banco. Aplique as migrações prompt e metadata no SQL Editor.');
       if(code==='PGRST205'||code==='42P01')throw new Error('A tabela bartz_projects não foi encontrada. Aplique a configuração inicial do Studio no SQL Editor.');
@@ -62,5 +62,6 @@ window.BartzCloud = (() => {
     try{const response=await api(path,{method,headers:{...json,Prefer:'return=representation'},...(data?{body:JSON.stringify(data)}:{})});return response.json();}
     catch(error){if(/tabela|configuração inicial|Faltam colunas|código PGRST/.test(error.message))throw new Error('Montagem compartilhada ainda não foi ativada. O administrador precisa aplicar a migração de montagem no Supabase.');throw error;}
   }
-  return {login,logout,list,put,remove,generate,installation,get email(){return session?.user?.email||"";},get active(){return !!session;},get userId(){return session?.user?.id || null;}};
+  async function team(action,payload={}){const response=await api('/functions/v1/team-users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});return response.json();}
+  return {login,logout,list,put,remove,generate,installation,team,get role(){return session?.user?.app_metadata?.role||'';},get email(){return session?.user?.email||"";},get active(){return !!session;},get userId(){return session?.user?.id || null;}};
 })();

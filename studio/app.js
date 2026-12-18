@@ -8,7 +8,7 @@ function objectURL(blob) { const url = URL.createObjectURL(blob); urls.push(url)
 function revokeURLs() { urls.forEach(URL.revokeObjectURL); urls = []; }
 async function request(store, method, value) { await storageInitialized; if (BartzCloud.active) return method === 'getAll' ? BartzCloud.list() : method === 'put' ? BartzCloud.put(value) : BartzCloud.remove(value); if (!db) throw new Error('Armazenamento local indisponível.'); return new Promise((resolve, reject) => { const tx = db.transaction('projects', method === 'getAll' ? 'readonly' : 'readwrite'); const req = tx.objectStore('projects')[method](value); tx.oncomplete = () => resolve(req.result); tx.onerror = () => reject(tx.error); tx.onabort = () => reject(tx.error || new Error('Operação cancelada')); }); }
 async function refresh() { records = (await request('projects', 'getAll')).sort((a,b) => b.createdAt-a.createdAt); $('count').textContent = records.length; }
-function show(view) { ['create','projects','detail','dashboard','team','presentation','budget','contract','assembly'].forEach(v => $(v+'-view').hidden = v !== view); document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view || view === 'detail' && b.dataset.view === 'projects')); }
+function show(view) { ['create','projects','detail','dashboard','team','access','presentation','budget','contract','assembly'].forEach(v => $(v+'-view').hidden = v !== view); document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('active', b.dataset.view === view || view === 'detail' && b.dataset.view === 'projects')); }
 async function projects() { await refresh(); revokeURLs(); const container = $('projects'); container.replaceChildren(); if (!records.length) { const empty = document.createElement('div'); empty.className = 'empty'; empty.textContent = 'Seu primeiro projeto começa com um render. Clique em Novo projeto para começar.'; container.append(empty); } for (const project of records) { const card = document.createElement('button'); card.className = 'project-card'; const img = document.createElement('img'); img.src = objectURL(project.original); img.alt = 'Render de '+project.name; const info = document.createElement('span'); info.className = 'card-info'; const title = document.createElement('strong'); title.textContent = project.name; const date = document.createElement('small'); date.textContent = new Date(project.createdAt).toLocaleDateString('pt-BR') + ' · ' + (project.mode === 'realism' ? 'Melhorar realismo' : 'Aumentar resolução'); const tag = document.createElement('span'); tag.className = 'tag'; tag.textContent = project.result ? 'Resultado importado' : 'Aguardando integração IA'; info.append(title,date,tag); card.append(img,info); card.onclick = () => detail(project); container.append(card); } show('projects'); }
 function detail(project) { current = project; fillProjectInfo(project); fillDesignerOptions(); $('saved-prompt').textContent = project.prompt || 'Este projeto ainda não tem uma direção criativa salva.'; revokeURLs(); $('detail-title').textContent = project.name; $('detail-original').src = objectURL(project.original); const hasResult = !!project.result; ['result-layer','divider','slider-label','download-result'].forEach(id => $(id).hidden = !hasResult); $('result-label').textContent = hasResult ? 'RESULTADO IMPORTADO' : 'RESULTADO NÃO IMPORTADO'; if (hasResult) $('detail-result').src = objectURL(project.result); else $('detail-result').removeAttribute('src'); $('slider').value = 50; compare(); show('detail'); }
 function compare() { const value = $('slider').value; $('result-layer').style.clipPath = `inset(0 ${100-value}% 0 0)`; $('divider').style.left = value+'%'; }
@@ -48,10 +48,17 @@ $('account').onclick = async () => {
   resetWorkspace(); await dashboard();
 };
 $('login-cancel').onclick = () => { $('password').value = ''; $('login-dialog').close(); };
+/* Login por usuário: "maria" vira maria@equipe.interioresbartz.com.br (endereço interno, não recebe e-mail).
+   Quem digitar um e-mail completo continua entrando normalmente. */
+const TEAM_DOMAIN = 'equipe.interioresbartz.com.br';
+function teamLogin(value) {
+  const id = value.trim().toLowerCase();
+  return id.includes('@') ? id : id.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '.') + '@' + TEAM_DOMAIN;
+}
 $('login-form').onsubmit = async e => {
   e.preventDefault(); $('login-submit').disabled = true; $('login-error').textContent = '';
   try {
-    await BartzCloud.login($('email').value.trim(), $('password').value);
+    await BartzCloud.login(teamLogin($('email').value), $('password').value);
     // Verify table and bucket access before announcing that the cloud is ready.
     await BartzCloud.list();
     resetWorkspace(); $('login-dialog').close(); await dashboard(); notify('Conectado. Seus projetos locais continuam separados.');

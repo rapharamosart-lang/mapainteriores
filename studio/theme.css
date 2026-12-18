@@ -637,3 +637,18 @@ footer span { font-size: 13px !important; letter-spacing: 0; }
 /* Links de texto no conteúdo seguem a identidade em vez do azul padrão. */
 main a:not([class]) { color: var(--ink); text-decoration-color: var(--yellow-strong); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 main a:not([class]):hover { color: var(--yellow-text); }
+
+/* Acessos da equipe */
+.access-status{margin:4px 0 16px;font-size:14px;color:#6b6b68}
+.access-table{margin-top:8px}
+.access-login{font-weight:500}
+.access-actions{display:flex;gap:14px;justify-content:flex-end;flex-wrap:wrap}
+.access-actions .danger{color:#b3261e}
+#access-form{margin-bottom:18px}
+.access-table{background:#fff;border:1px solid #e7e5df;border-radius:18px;padding:6px 18px;box-shadow:0 1px 2px rgba(0,0,0,.04);overflow-x:auto}
+.access-table table{width:100%;border-collapse:collapse;font-size:14px}
+.access-table th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#8a8a86;font-weight:500;text-align:left;padding:14px 12px 10px;border-bottom:1px solid #eeece6}
+.access-table td{padding:14px 12px;border-bottom:1px solid #f1efea;vertical-align:middle;white-space:nowrap}
+.access-table tr:last-child td{border-bottom:0}
+.access-table .access-actions{display:table-cell;text-align:right}
+.access-table .access-actions button{margin-left:14px;font-size:13px}
