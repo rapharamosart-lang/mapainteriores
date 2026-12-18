@@ -60,20 +60,21 @@ async function renderContract(doc,data){
  n(toolbar,'span','A4 · desative “cabeçalhos e rodapés” do navegador ao imprimir');
 
  const sheet=n(doc.body,'main','','contract-sheet');
- /* Cabeçalho e rodapé como no contrato da loja (repetem em cada página impressa). */
+ /* Cabeçalho e rodapé no padrão anterior do Studio (repetem em cada página impressa). */
  const header=n(sheet,'header','','contract-header');
- const logo=doc.createElement('img');logo.src=new URL('../assets/brand/logo-horizontal-positivo.svg',contractRoot).href;logo.alt='Interiores Móveis Planejados';header.append(logo);
- n(header,'h1','Contrato de compra e venda'+(programmed?' programada':'')+' de móveis planejados');
+ const logo=doc.createElement('img');logo.src=new URL('../assets/brand/logo-horizontal.svg',contractRoot).href;logo.alt='Interiores Bartz';header.append(logo);
+ n(header,'span','CONTRATO · '+(f.number||'MINUTA'));
  const footer=n(sheet,'footer','','contract-footer');
- n(footer,'span',CONTRACT_COMPANY.instagram,'contract-insta');
- n(footer,'span',CONTRACT_COMPANY.address.replace(', CEP',' · CEP'));
+ n(footer,'span','INTERIORES BARTZ · '+(data.id?String(data.id).slice(0,8).toUpperCase():'MODELO'));
+ n(footer,'span','Código '+code);
 
  /* Tabela só para a impressão: thead/tfoot reservam o espaço do cabeçalho e do rodapé em cada página. */
  const table=n(sheet,'table','','contract-print'),spaceTop=n(n(n(table,'thead',''),'tr',''),'td','');n(spaceTop,'div','','contract-space-top');
  const cell=n(n(n(table,'tbody',''),'tr',''),'td','');const spaceBottom=n(n(n(table,'tfoot',''),'tr',''),'td','');n(spaceBottom,'div','','contract-space-bottom');
  const body=n(cell,'div','','contract-body');
- if(data.draft)n(body,'p','MINUTA PARA CONFERÊNCIA · NÃO ASSINAR ANTES DA REVISÃO','contract-status');
- else n(body,'p','VERSÃO PARA ASSINATURA · CÓDIGO '+code,'contract-status');
+ n(body,'p',data.draft?'MINUTA PARA REVISÃO · NÃO ASSINAR':'VERSÃO PARA ASSINATURA · AINDA NÃO ASSINADA','contract-status');
+ n(body,'h1','Contrato de compra e venda'+(programmed?' programada':'')+' de móveis planejados','contract-heading');
+ if(data.draft)n(body,'div','Modelo-base preenchido pelo Studio. Confira os dados e faça a revisão jurídica antes de assinar.','contract-warning');
 
  /* Quadro-resumo */
  const grid=(rows)=>{const t=n(body,'div','','contract-grid');for(const row of rows){const r=n(t,'div','','contract-row');for(const [label,val,wide] of row){const cell=n(r,'div','',wide?'wide':'');n(cell,'small',label);n(cell,'strong',val);}}};
