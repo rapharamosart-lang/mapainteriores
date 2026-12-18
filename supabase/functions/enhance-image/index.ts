@@ -1,7 +1,9 @@
 // Supabase Edge Function. Deploy with --no-verify-jwt: authentication is verified below.
-const cors = {'Access-Control-Allow-Origin':'https://rapharamosart-lang.github.io','Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
+// Sites autorizados a chamar a função: domínio próprio e o endereço antigo do GitHub Pages.
+const allowedOrigins = ['https://interioresbartz.com.br','https://www.interioresbartz.com.br','https://rapharamosart-lang.github.io'];
+const cors = {'Access-Control-Allow-Headers':'authorization, apikey, content-type','Access-Control-Allow-Methods':'POST, OPTIONS'};
 function json(body:unknown,status=200){return new Response(JSON.stringify(body),{status,headers:{...cors,'Content-Type':'application/json'}});}
-Deno.serve(async req=>{
+async function handle(req:Request):Promise<Response>{
  if(req.method==='OPTIONS')return new Response(null,{headers:cors});
  if(req.method!=='POST')return json({error:'Método não permitido.'},405);
  const url=Deno.env.get('SUPABASE_URL'),anon=Deno.env.get('SUPABASE_ANON_KEY'),key=Deno.env.get('OPENAI_API_KEY');
@@ -46,4 +48,10 @@ Deno.serve(async req=>{
   if(!patch.ok)return json({error:'Imagem salva, mas o vínculo com o projeto falhou. Contate o administrador.'},502);
   return json({ok:true});
  }catch{return json({error:'A operação não terminou. Aguarde e confira o projeto antes de tentar novamente.'},502);}
+}
+Deno.serve(async req=>{
+ const res=await handle(req);
+ const origin=req.headers.get('Origin')??'';
+ if(allowedOrigins.includes(origin)){res.headers.set('Access-Control-Allow-Origin',origin);res.headers.set('Vary','Origin');}
+ return res;
 });

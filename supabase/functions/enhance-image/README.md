@@ -10,4 +10,4 @@ A implementação foi testada com respostas controladas. Ainda requer deploy, cr
 
 Limites: 5 tentativas por usuário/dia UTC, intervalo mínimo de 3 minutos. Tentativas com falha consomem cota para evitar repetição de cobranças. Imagens PNG/JPG até 20 MB. Modelo fixo gpt-image-1, qualidade medium. Ampliação exata de resolução não é oferecida. Se houver timeout, confira o projeto antes de repetir: desconectar o navegador não garante cancelamento da cobrança. Não há fila assíncrona ou recuperação automática de resultados em falha entre upload e atualização do registro. O orçamento global deve ser configurado no projeto OpenAI. A cota não substitui esse orçamento.
 
-CORS permite o GitHub Pages atual; outro domínio exige ajustar a origem. Nenhuma service role é usada: leituras, uploads e atualizações usam JWT do usuário e RLS. A função SQL só reserva cota do próprio auth.uid().
+CORS permite interioresbartz.com.br (com e sem www) e o GitHub Pages antigo; outro domínio exige incluí-lo em `allowedOrigins`. Nenhuma service role é usada: leituras, uploads e atualizações usam JWT do usuário e RLS. A função SQL só reserva cota do próprio auth.uid().
