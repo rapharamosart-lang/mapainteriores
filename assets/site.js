@@ -26,7 +26,7 @@ const roomImages={
 function selectRoom(tab){const visual=document.querySelector('.room-visual img');const [file,description]=roomImages[tab.dataset.room];visual.src='assets/'+file;visual.alt=description;tabs.forEach(t=>{t.setAttribute('aria-selected',String(t===tab));t.tabIndex=t===tab?0:-1;});const room=rooms[tab.dataset.room];document.querySelector('.room-number').textContent=`${room[0]} / 05`;document.querySelector('.room-copy h3').innerHTML=room[1];document.querySelector('.room-copy p').textContent=room[2];document.querySelector('.room-link').innerHTML=`${room[3]} <span>↗</span>`;document.querySelector('#room').value=room[4];document.querySelector('#environment-panel').setAttribute('aria-labelledby',tab.id);}
 tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>selectRoom(tab));tab.addEventListener('keydown',e=>{let target;if(e.key==='ArrowRight')target=(i+1)%tabs.length;if(e.key==='ArrowLeft')target=(i+tabs.length-1)%tabs.length;if(e.key==='Home')target=0;if(e.key==='End')target=tabs.length-1;if(target!==undefined){e.preventDefault();tabs[target].focus();selectRoom(tabs[target]);}});});
 /* Pedido de orçamento: envia ao e-mail da equipe pelo FormSubmit. Troque o endereço só aqui. */
-const LEAD_EMAIL='orcamentos@interioresbartz.com.br';
+const LEAD_EMAIL='orcamento@interioresbartz.com.br';
 document.querySelector('#briefing').addEventListener('submit',async e=>{e.preventDefault();const form=e.target,button=form.querySelector('#briefing-send'),result=form.querySelector('#form-result'),message=form.querySelector('#form-message'),fallback=form.querySelector('#form-fallback');
 if(!form.checkValidity()){form.reportValidity();return;}
 const data=new FormData(form);if(data.get('_honey'))return;

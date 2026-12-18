@@ -1,6 +1,6 @@
-# E-mail orcamentos@interioresbartz.com.br
+# E-mail orcamento@interioresbartz.com.br
 
-O formulário do site envia cada pedido de orçamento para **orcamentos@interioresbartz.com.br**
+O formulário do site envia cada pedido de orçamento para **orcamento@interioresbartz.com.br**
 pelo serviço gratuito FormSubmit. O endereço fica numa linha só, em `assets/site.js`
 (`LEAD_EMAIL`). Antes de publicar, a caixa de e-mail precisa existir.
 
