@@ -1,0 +1,18 @@
+/* Mapa no padrão da marca Interiores: grafite #2D2D2E + amarelo #F3BC2E (substitui o marrom). */
+:root{--madeira:#2D2D2E;--madeira-texto:#F3BC2E;--bg:#dfe5e8}
+:root[data-theme="dark"]{--madeira:#F3BC2E;--madeira-texto:#2D2D2E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--madeira:#F3BC2E;--madeira-texto:#2D2D2E}}
+#painel{border-radius:20px;box-shadow:0 18px 44px rgba(20,20,22,.18)}
+#painel header{border-bottom:3px solid #F3BC2E}
+#painel h1{font-weight:500;letter-spacing:-.2px}
+#contador{color:inherit;background:#F3BC2E;color:#2D2D2E;padding:0 6px;border-radius:6px}
+.acoes button,#form button{border-radius:999px;font-weight:500}
+.acoes button.ligado,#form .salvar{background:#2D2D2E;color:#fff}
+:root[data-theme="dark"] .acoes button.ligado,:root[data-theme="dark"] #form .salvar{background:#F3BC2E;color:#2D2D2E}
+.primario{background:#F3BC2E!important;color:#2D2D2E!important;border-radius:999px!important;font-weight:500!important}
+.primario:hover{filter:brightness(.96)}
+.filtro{background:rgba(255,255,255,.6)}
+#lista li.ativo{box-shadow:inset 3px 0 0 #F3BC2E}
+#abertura{border-radius:22px;border-top:4px solid #F3BC2E}
+#abertura strong{color:#2D2D2E;font-weight:500;letter-spacing:-.04em}
+:root[data-theme="dark"] #abertura strong{color:#F3BC2E}
