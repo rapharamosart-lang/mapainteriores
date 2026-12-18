@@ -363,3 +363,16 @@ body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 /* Faixas de barras da marca: mesmo efeito, menos espaço vazio entre seções. */
 .kinetic-band { height: 170px !important; padding-top: 0 !important; align-items: center !important; }
 @media (max-width: 700px) { .kinetic-band { height: 110px !important; } }
+
+/* Pedido de orçamento */
+.form-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-pair label small { font-weight: 400; color: #8a8a86; }
+@media (max-width: 640px) { .form-pair { grid-template-columns: 1fr; gap: 0; } }
+.form-trap { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
+.form-consent { display: flex !important; gap: 10px; align-items: flex-start; font-size: 13px !important; font-weight: 400 !important; line-height: 1.45; margin-top: 14px; }
+.form-consent input { width: 18px !important; height: 18px; flex: none; margin-top: 2px; accent-color: #2D2D2E; padding: 0 !important; }
+#briefing button[disabled] { opacity: .6; cursor: wait; }
+#form-result { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: #f6f5f1; }
+#form-result.is-sent { background: #eef7ee; color: #24572a; }
+#form-result.is-error { background: #fff6e0; color: #6b4a00; }
+#form-result p { margin: 0 0 8px; }
