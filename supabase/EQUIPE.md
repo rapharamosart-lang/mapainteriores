@@ -1,18 +1,35 @@
 # Acessos da equipe (usuário e senha, sem e-mail)
 
-No Studio, cada colaborador entra só com **usuário** e **senha**.
-O Studio transforma o usuário num endereço interno: `maria` → `maria@equipe.interioresbartz.com.br`.
-Esse endereço não recebe e-mails; ele só identifica a pessoa no Supabase.
+O gerente cria os acessos pelo próprio Studio: **Acessos da equipe → Criar acesso**.
+Cada colaborador entra em interioresbartz.com.br/studio/ → **Entrar na nuvem** com usuário e senha.
+Por trás, o usuário `maria` vira o endereço interno `maria@equipe.interioresbartz.com.br`, que não recebe e-mails.
 
-## Criar um acesso
-1. Supabase → **Authentication → Users → Add user → Create new user**.
-2. **Email:** `usuario@equipe.interioresbartz.com.br` (ex.: `maria@equipe.interioresbartz.com.br`).
-   Use letras minúsculas, sem acento e sem espaço (para nome composto, use ponto: `joao.silva`).
-3. **Password:** a senha da pessoa (mínimo 6 caracteres). Entregue pessoalmente.
-4. Marque **Auto Confirm User** e clique em **Create user**.
+## Ativação (uma vez)
 
-A pessoa entra em interioresbartz.com.br/studio/ → **Entrar na nuvem** → digita `maria` e a senha.
+### 1. Publicar a função `team-users`
+Supabase → **Edge Functions** → **Deploy a new function** → **Via Editor**:
+1. Nome: `team-users`.
+2. Apague o exemplo e cole o conteúdo de `supabase/functions/team-users/index.ts`.
+3. Clique em **Deploy function**.
+4. Na função, em **Details / Settings**, desligue **Verify JWT** (a própria função confere a sessão) e salve.
 
-## Trocar a senha ou remover
-- Esqueceu a senha: em **Users**, abra a pessoa e defina uma nova senha (não há e-mail de recuperação).
-- Saiu da equipe: **Users** → três pontinhos → **Delete user**.
+A função usa a chave de serviço que o Supabase já fornece ao servidor (`SUPABASE_SERVICE_ROLE_KEY`).
+Essa chave nunca vai para o site.
+
+### 2. Tornar a sua conta gerente
+**SQL Editor → New query** (troque pelo seu e-mail de login):
+```sql
+update auth.users
+set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role":"manager"}'
+where email = 'SEU-EMAIL-AQUI';
+```
+Depois saia e entre de novo no Studio para o papel valer.
+
+## No dia a dia
+- **Criar:** Acessos da equipe → Criar acesso → nome, usuário, senha inicial, papel.
+- **Esqueceu a senha:** "Trocar senha" na linha da pessoa.
+- **Saiu da equipe:** "Remover".
+- **Outro gerente:** "Tornar gerente" (gerentes também podem criar acessos).
+
+Também dá para criar direto no Supabase (Authentication → Users → Add user), com o e-mail
+`usuario@equipe.interioresbartz.com.br` e **Auto Confirm User** marcado.

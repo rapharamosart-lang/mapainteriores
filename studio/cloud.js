@@ -62,5 +62,6 @@ window.BartzCloud = (() => {
     try{const response=await api(path,{method,headers:{...json,Prefer:'return=representation'},...(data?{body:JSON.stringify(data)}:{})});return response.json();}
     catch(error){if(/tabela|configuração inicial|Faltam colunas|código PGRST/.test(error.message))throw new Error('Montagem compartilhada ainda não foi ativada. O administrador precisa aplicar a migração de montagem no Supabase.');throw error;}
   }
-  return {login,logout,list,put,remove,generate,installation,get email(){return session?.user?.email||"";},get active(){return !!session;},get userId(){return session?.user?.id || null;}};
+  async function team(action,payload={}){const response=await api('/functions/v1/team-users',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...payload})});return response.json();}
+  return {login,logout,list,put,remove,generate,installation,team,get role(){return session?.user?.app_metadata?.role||'';},get email(){return session?.user?.email||"";},get active(){return !!session;},get userId(){return session?.user?.id || null;}};
 })();
