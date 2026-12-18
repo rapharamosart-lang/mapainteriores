@@ -14,7 +14,7 @@ window.BartzCloud = (() => {
       let detail={};try{detail=await response.json();}catch{}
       const code=detail.code||detail.error_code||'';
       const message=String(detail.message||detail.error||'');
-      if(path.startsWith('/auth/'))throw new Error(code==='email_not_confirmed'?'Confirme o e-mail do usuário no Supabase.':'Não foi possível entrar. Confira e-mail, senha e confirmação do usuário no Supabase.');
+      if(path.startsWith('/auth/'))throw new Error(code==='email_not_confirmed'?'Confirme o e-mail do usuário no Supabase.':'Não foi possível entrar. Confira o usuário e a senha.');
       if (response.status === 401) throw new Error('Sua sessão expirou. Saia e entre novamente.');
       if(code==='PGRST204'||code==='42703')throw new Error('Faltam colunas do Studio no banco. Aplique as migrações prompt e metadata no SQL Editor.');
       if(code==='PGRST205'||code==='42P01')throw new Error('A tabela bartz_projects não foi encontrada. Aplique a configuração inicial do Studio no SQL Editor.');

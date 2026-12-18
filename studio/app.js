@@ -48,10 +48,17 @@ $('account').onclick = async () => {
   resetWorkspace(); await dashboard();
 };
 $('login-cancel').onclick = () => { $('password').value = ''; $('login-dialog').close(); };
+/* Login por usuário: "maria" vira maria@equipe.interioresbartz.com.br (endereço interno, não recebe e-mail).
+   Quem digitar um e-mail completo continua entrando normalmente. */
+const TEAM_DOMAIN = 'equipe.interioresbartz.com.br';
+function teamLogin(value) {
+  const id = value.trim().toLowerCase();
+  return id.includes('@') ? id : id.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '.') + '@' + TEAM_DOMAIN;
+}
 $('login-form').onsubmit = async e => {
   e.preventDefault(); $('login-submit').disabled = true; $('login-error').textContent = '';
   try {
-    await BartzCloud.login($('email').value.trim(), $('password').value);
+    await BartzCloud.login(teamLogin($('email').value), $('password').value);
     // Verify table and bucket access before announcing that the cloud is ready.
     await BartzCloud.list();
     resetWorkspace(); $('login-dialog').close(); await dashboard(); notify('Conectado. Seus projetos locais continuam separados.');
