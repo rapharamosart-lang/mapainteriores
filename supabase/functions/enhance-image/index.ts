@@ -37,7 +37,18 @@ async function handle(req:Request):Promise<Response>{
   if(await reserve.json()!==true)return json({error:'Limite de 5 tentativas por dia ou intervalo de 3 minutos atingido.'},429);
   const form=new FormData();form.append('model','gpt-image-1');form.append('image',blob,blob.type==='image/png'?'original.png':'original.jpg');form.append('prompt',project.prompt);form.append('n','1');form.append('size','auto');form.append('quality','medium');form.append('output_format','png');
   const generated=await fetch('https://api.openai.com/v1/images/edits',{method:'POST',headers:{Authorization:'Bearer '+key},body:form,signal:AbortSignal.timeout(180000)});
-  if(!generated.ok)return json({error:'A OpenAI não concluiu a geração. Verifique saldo, acesso ao modelo e tente novamente mais tarde.'},502);
+  if(!generated.ok){
+   // Mostra o motivo sem expor a chave: só o status e o código de erro da OpenAI.
+   const info=await generated.json().catch(()=>({}));const code=String(info?.error?.code||info?.error?.type||'');const msg=String(info?.error?.message||'');
+   console.error('OpenAI',generated.status,code,msg.replace(/sk-[A-Za-z0-9_*-]+/g,'sk-***').slice(0,300));
+   let reason='A OpenAI não concluiu a geração ('+generated.status+(code?' · '+code:'')+'). Tente novamente mais tarde.';
+   if(generated.status===401)reason='A chave da OpenAI (OPENAI_API_KEY) foi recusada. Gere uma chave nova na OpenAI e salve em Edge Functions → Secrets.';
+   else if(code==='insufficient_quota'||/billing|quota/i.test(msg))reason='A conta da OpenAI está sem saldo. Adicione créditos em platform.openai.com → Billing.';
+   else if(generated.status===403||/verif/i.test(msg))reason='A conta da OpenAI ainda não tem acesso ao modelo de imagem (gpt-image-1). Verifique a organização em platform.openai.com → Settings → Organization → Verify.';
+   else if(generated.status===429)reason='A OpenAI limitou as requisições agora. Aguarde alguns minutos e tente de novo.';
+   else if(code==='moderation_blocked'||/safety|moderation/i.test(msg))reason='A OpenAI recusou esta imagem ou direção criativa pelo filtro de segurança. Ajuste o texto e tente de novo.';
+   return json({error:reason},502);
+  }
   const data=await generated.json();const encoded=data.data?.[0]?.b64_json;
   if(typeof encoded!=='string'||encoded.length>28*1024*1024)return json({error:'A resposta da geração está inválida ou excede o limite do armazenamento.'},502);
   const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
