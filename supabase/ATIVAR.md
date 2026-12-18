@@ -14,7 +14,8 @@ Falta apenas preparar o banco. Leva uns 10 minutos.
 3. Abra `supabase/APLICAR-TUDO.sql` aqui no GitHub, clique em **Copy raw file**,
    cole no editor e clique em **Run**.
 4. Deve aparecer **Success. No rows returned**.
-   Se aparecer `already exists`, alguma parte já foi aplicada antes: pare e me avise.
+   Se aparecer `relation "bartz_projects" already exists`, a primeira parte já foi aplicada antes:
+   rode então `supabase/APLICAR-RESTANTE.sql`, que aplica só o que falta e pode rodar mais de uma vez.
 
 ## 2. Fechar o cadastro público
 
